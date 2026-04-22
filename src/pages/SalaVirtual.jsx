@@ -34,40 +34,42 @@ export default function SalaVirtual() {
       </header>
 
       {/* Video Container */}
-      <main className="flex-1 relative">
+      <main className="w-full block" style={{ height: 'calc(100vh - 64px)' }}>
         {hasError ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+          <div className="flex flex-col items-center justify-center text-center p-6 h-full">
             <p className="text-red-400 mb-2">Hubo un error al cargar la sala de video.</p>
             <button onClick={() => window.location.reload()} className="text-white underline">Reintentar</button>
           </div>
         ) : (
-          <JitsiMeeting
-            domain="meet.jit.si"
-            roomName={roomName}
-            configOverwrite={{
-              startWithAudioMuted: false,
-              startWithVideoMuted: false,
-              disableModeratorIndicator: true,
-              prejoinPageEnabled: true,
-              hideConferenceTimer: true,
-              disableDeepLinking: true,
-            }}
-            interfaceConfigOverwrite={{
-              DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
-              HIDE_INVITE_MORE_HEADER: true,
-            }}
-            userInfo={{
-              displayName: 'Invitado'
-            }}
-            onReadyToClose={() => {
-              navigate('/');
-            }}
-            getIFrameRef={(iframeRef) => {
-              iframeRef.style.height = '100%';
-              iframeRef.style.width = '100%';
-              iframeRef.style.border = 'none';
-            }}
-          />
+          <div className="w-full h-full relative">
+            <JitsiMeeting
+              domain="meet.jit.si"
+              roomName={roomName}
+              configOverwrite={{
+                startWithAudioMuted: false,
+                startWithVideoMuted: false,
+                disableModeratorIndicator: true,
+                prejoinPageEnabled: true,
+                hideConferenceTimer: true,
+                disableDeepLinking: true,
+              }}
+              interfaceConfigOverwrite={{
+                DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+                HIDE_INVITE_MORE_HEADER: true,
+              }}
+              userInfo={{
+                displayName: 'Invitado'
+              }}
+              onReadyToClose={() => {
+                navigate('/');
+              }}
+              getIFrameRef={(iframeRef) => {
+                iframeRef.style.height = '100%';
+                iframeRef.style.width = '100%';
+                iframeRef.style.border = 'none';
+              }}
+            />
+          </div>
         )}
       </main>
     </div>
