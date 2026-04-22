@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import Enfoque from './pages/Enfoque';
 import EspecialidadesPage from './pages/Especialidades';
 import ExperienciaPage from './pages/Experiencia';
+import SalaVirtual from './pages/SalaVirtual';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -29,6 +30,7 @@ function PublicSite() {
           <Route path="/enfoque" element={<Enfoque />} />
           <Route path="/especialidades" element={<EspecialidadesPage />} />
           <Route path="/experiencia" element={<ExperienciaPage />} />
+          <Route path="/sala/:roomId" element={<SalaVirtual />} />
         </Routes>
       </div>
       <Footer />

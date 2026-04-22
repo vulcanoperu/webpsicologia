@@ -8,6 +8,7 @@ import AdminDashboard from './AdminDashboard';
 import Horarios from './modules/Horarios';
 import Pacientes from './modules/Pacientes';
 import Tareas from './modules/Tareas';
+import VideollamadaAdmin from './modules/VideollamadaAdmin';
 
 // Guard: redirects to login if not authenticated
 function RequireAuth({ children }) {
@@ -32,6 +33,7 @@ export default function AdminRouter() {
         <Route path="horarios"  element={<Horarios />} />
         <Route path="pacientes" element={<Pacientes />} />
         <Route path="tareas"    element={<Tareas />} />
+        <Route path="videollamada" element={<VideollamadaAdmin />} />
       </Route>
     </Routes>
   );
